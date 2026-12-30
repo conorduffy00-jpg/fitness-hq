@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101820">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Fitness HQ">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Fitness HQ</title>
+<style>
+:root{color-scheme:dark;--bg:#101820;--card:#1b2733;--line:#344454;--teal:#19b7a5;--text:#f4f7fa;--muted:#a8b6c5;--input:#111c25}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:calc(16px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));max-width:680px;margin-inline:auto}
+header{display:flex;align-items:center;justify-content:space-between;margin:8px 0 18px}h1{font-size:23px;letter-spacing:.04em;margin:0} .tag{font-size:11px;color:#b9fff4;background:#123d3a;padding:7px 10px;border-radius:20px}
+.sub{color:var(--muted);font-size:13px;margin:5px 0 18px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+h2{font-size:16px;margin:0 0 14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field label{display:block;color:var(--muted);font-size:12px;margin:0 0 7px}.field input{width:100%;height:50px;border-radius:11px;border:1px solid var(--line);background:var(--input);color:var(--text);font-size:18px;padding:0 12px;outline:none}.field input:focus,.field select:focus{border-color:var(--teal)}.field select{width:100%;height:50px;border-radius:11px;border:1px solid var(--line);background:var(--input);color:var(--text);font-size:16px;padding:0 12px;outline:none}.checks{display:flex;gap:10px;flex-wrap:wrap}.check{display:flex;align-items:center;gap:8px;background:#14202a;border:1px solid var(--line);border-radius:11px;padding:12px;flex:1;min-width:115px}.check input{width:18px;height:18px;accent-color:var(--teal)}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0 16px}.tabs button{margin:0;min-height:42px;padding:0 4px;font-size:12px;background:#1b2733;color:var(--muted);border:1px solid var(--line)}.tabs button.active{background:var(--teal);color:#062521;border-color:var(--teal)}.panel{display:none}.panel.active{display:block}.period-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.period-head select{background:var(--input);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;max-width:145px} .session-list{display:grid;gap:8px}.session{background:#14202a;border:1px solid var(--line);border-radius:12px;padding:12px}.session strong{display:block;margin-bottom:5px}.muted{color:var(--muted);font-size:12px}button{border:0;border-radius:12px;background:var(--teal);color:#062521;font-size:15px;font-weight:700;min-height:48px;padding:0 16px;width:100%;margin-top:14px}.secondary{background:#2a3946;color:var(--text)}.danger{background:#49272c;color:#ffd9dc}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:#14202a;border-radius:12px;padding:12px}.stat small{display:block;color:var(--muted);font-size:11px}.stat strong{display:block;font-size:21px;margin-top:5px}
+table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;color:var(--muted);font-weight:600;padding:9px 5px;border-bottom:1px solid var(--line)}td{padding:11px 5px;border-bottom:1px solid var(--line);vertical-align:middle}.actions button{width:auto;min-height:32px;padding:0 9px;margin:0 2px;font-size:12px}.empty{color:var(--muted);font-size:13px;padding:10px 0}.hint{color:var(--muted);font-size:12px;line-height:1.45}.bar{height:7px;background:#30404d;border-radius:20px;overflow:hidden;margin-top:9px}.bar span{display:block;height:100%;background:var(--teal);width:0}
+@media(max-width:390px){body{padding-left:12px;padding-right:12px}.card{padding:13px}.grid{gap:9px}.field input{font-size:17px}}
+</style>
+</head>
+<body>
+<header><h1>FITNESS HQ</h1><span class="tag">DAILY TRACKER</span></header>
+<p class="sub">Starting 8 January 2027 · Starting weight 97 kg · Goal 82–84 kg</p>
+
+<nav class="tabs" aria-label="Tracker views">
+ <button class="active" data-tab="daily">Daily</button><button data-tab="weekly">Weekly</button><button data-tab="monthly">Monthly</button><button data-tab="yearly">Year</button><button data-tab="history">History</button>
+</nav>
+<div id="dailyPanel" class="panel active">
+<section class="card">
+<h2 id="formTitle">Daily check-in</h2>
+<div class="field" style="margin-bottom:12px"><label for="date">DATE</label><input id="date" type="date" value="2027-01-08"></div>
+<div class="field" style="margin-bottom:12px"><label for="shift">SHIFT</label><select id="shift"><option value="">Select shift</option><option>Early (07:00–19:00)</option><option>Night (19:00–07:00)</option><option>Off</option><option>Annual leave</option></select></div>
+<div class="grid">
+ <div class="field"><label for="weight">WEIGHT · KG</label><input id="weight" type="number" inputmode="decimal" step="0.1" min="0" placeholder="97.0"></div>
+ <div class="field"><label for="steps">STEPS</label><input id="steps" type="number" inputmode="numeric" step="1" min="0" placeholder="8000"></div>
+ <div class="field"><label for="protein">PROTEIN · G</label><input id="protein" type="number" inputmode="numeric" step="1" min="0" placeholder="160"></div>
+ <div class="field"><label for="calories">CALORIES · KCAL</label><input id="calories" type="number" inputmode="numeric" step="1" min="0" placeholder="2200"></div>
+</div>
+<div style="margin-top:16px"><label style="display:block;color:var(--muted);font-size:12px;margin-bottom:8px">TRAINING SESSIONS</label><div class="checks"><label class="check"><input id="gym" type="checkbox"> <strong>🏋️ Gym</strong></label><label class="check"><input id="bjj" type="checkbox"> <strong>🥋 BJJ</strong></label></div></div>
+<button id="save">Save daily check-in</button>
+<button id="cancel" class="secondary" style="display:none">Cancel edit</button>
+<p class="hint">Save one entry per date. You can edit it later. Your entries stay in this browser on this device.</p>
+</section>
+
+<section class="card">
+<h2>Progress snapshot</h2>
+<div class="stats">
+ <div class="stat"><small>LATEST WEIGHT</small><strong id="latestWeight">—</strong></div>
+ <div class="stat"><small>CHANGE FROM 97 KG</small><strong id="change">—</strong></div>
+ <div class="stat"><small>7-DAY AVG CALORIES</small><strong id="avgCalories">—</strong></div>
+ <div class="stat"><small>7-DAY AVG PROTEIN</small><strong id="avgProtein">—</strong></div>
+ <div class="stat"><small>GYM · LAST 7 DAYS</small><strong id="weekGym">0</strong></div>
+ <div class="stat"><small>BJJ · LAST 7 DAYS</small><strong id="weekBjj">0</strong></div>
+</div>
+<p class="hint" id="coverage" style="margin:12px 0 0">No entries yet.</p>
+</section>
+
+</div>
+<div id="weeklyPanel" class="panel"><section class="card"><div class="period-head"><h2>Weekly overview</h2><select id="weekSelect" aria-label="Choose week"></select></div><div class="stats">
+ <div class="stat"><small>GYM SESSIONS</small><strong id="wGym">0</strong></div><div class="stat"><small>BJJ SESSIONS</small><strong id="wBjj">0</strong></div>
+ <div class="stat"><small>AVG WEIGHT · KG</small><strong id="wWeight">—</strong></div><div class="stat"><small>AVG STEPS</small><strong id="wSteps">—</strong></div>
+ <div class="stat"><small>AVG PROTEIN · G</small><strong id="wProtein">—</strong></div><div class="stat"><small>AVG CALORIES</small><strong id="wCalories">—</strong></div>
+ <div class="stat"><small>EARLY SHIFTS</small><strong id="wEarly">0</strong></div><div class="stat"><small>NIGHT SHIFTS</small><strong id="wNight">0</strong></div>
+ </div><p class="hint" id="wRange"></p></section></div>
+<div id="monthlyPanel" class="panel"><section class="card"><div class="period-head"><h2>Monthly overview</h2><select id="monthSelect" aria-label="Choose month"></select></div><div class="stats">
+ <div class="stat"><small>GYM SESSIONS</small><strong id="mGym">0</strong></div><div class="stat"><small>BJJ SESSIONS</small><strong id="mBjj">0</strong></div>
+ <div class="stat"><small>AVG WEIGHT · KG</small><strong id="mWeight">—</strong></div><div class="stat"><small>AVG STEPS</small><strong id="mSteps">—</strong></div>
+ <div class="stat"><small>AVG PROTEIN · G</small><strong id="mProtein">—</strong></div><div class="stat"><small>AVG CALORIES</small><strong id="mCalories">—</strong></div>
+ <div class="stat"><small>EARLY SHIFTS</small><strong id="mEarly">0</strong></div><div class="stat"><small>NIGHT SHIFTS</small><strong id="mNight">0</strong></div>
+ </div><p class="hint" id="mRange"></p></section></div>
+<div id="yearlyPanel" class="panel"><section class="card"><div class="period-head"><h2>Year overview</h2><select id="yearSelect" aria-label="Choose year"></select></div><div class="stats">
+ <div class="stat"><small>GYM SESSIONS</small><strong id="yGym">0</strong></div><div class="stat"><small>BJJ SESSIONS</small><strong id="yBjj">0</strong></div>
+ <div class="stat"><small>AVG WEIGHT · KG</small><strong id="yWeight">—</strong></div><div class="stat"><small>AVG STEPS</small><strong id="ySteps">—</strong></div>
+ <div class="stat"><small>AVG PROTEIN · G</small><strong id="yProtein">—</strong></div><div class="stat"><small>AVG CALORIES</small><strong id="yCalories">—</strong></div>
+ <div class="stat"><small>EARLY SHIFTS</small><strong id="yEarly">0</strong></div><div class="stat"><small>NIGHT SHIFTS</small><strong id="yNight">0</strong></div>
+ </div><p class="hint" id="yRange"></p></section></div>
+<div id="historyPanel" class="panel"><section class="card"><h2>Historical sessions & check-ins</h2><p class="hint">Every saved date, including Gym, BJJ and your recorded shift. Use Edit to update an entry.</p><div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Shift</th><th>Training</th><th>Kg</th><th>Steps</th><th>Protein</th><th>kcal</th><th></th></tr></thead><tbody id="rows"></tbody></table></div><div id="empty" class="empty">Your saved check-ins and sessions will appear here.</div></section></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const KEY="fitnessHQEntriesV1";
+let entries=JSON.parse(localStorage.getItem(KEY)||"{}");
+let editing=null;
+const fields=["weight","steps","protein","calories"];
+function extras(){return {shift:$("shift").value||"—",gym:$("gym").checked,bjj:$("bjj").checked}}
+const fmt=(n,d=0)=>Number.isFinite(n)?n.toFixed(d):"—";
+function saveStore(){localStorage.setItem(KEY,JSON.stringify(entries));render()}
+function values(){let o={};for(const f of fields){const v=$(f).value.trim();o[f]=v===""?null:Number(v)}return o}
+function save(){const date=$("date").value;if(!date){alert("Choose a date.");return}
+ const v=values();if(fields.every(f=>v[f]===null)){alert("Enter at least one measurement.");return}
+ for(const f of fields){if(v[f]!==null&&(!Number.isFinite(v[f])||v[f]<0)){alert("Please enter valid non-negative numbers.");return}}
+ entries[date]={...v,...extras()};editing=null;$("formTitle").textContent="Daily check-in";$("save").textContent="Save daily check-in";$("cancel").style.display="none";saveStore()}
+function edit(date){const e=entries[date];$("date").value=date;for(const f of fields)$(f).value=e[f]??"";$("shift").value=e.shift&&e.shift!=="—"?e.shift:"";$("gym").checked=!!e.gym;$("bjj").checked=!!e.bjj;editing=date;$("formTitle").textContent="Edit check-in";$("save").textContent="Update check-in";$("cancel").style.display="block";window.scrollTo({top:0,behavior:"smooth"})}
+function removeEntry(date){if(confirm("Delete this check-in?")){delete entries[date];saveStore()}}
+function avg(arr,key){const a=arr.map(x=>x[key]).filter(x=>x!==null&&x!==undefined&&Number.isFinite(x));return a.length?a.reduce((s,x)=>s+x,0)/a.length:null}
+function render(){
+ const dates=Object.keys(entries).sort().reverse();$("rows").innerHTML="";$("empty").style.display=dates.length?"none":"block";
+ for(const d of dates){const e=entries[d],tr=document.createElement("tr");const dateLabel=new Date(d+"T12:00:00").toLocaleDateString(undefined,{day:"2-digit",month:"short",year:"2-digit"});const training=[e.gym?"Gym":"",e.bjj?"BJJ":""].filter(Boolean).join(" + ")||"—";tr.innerHTML=`<td>${dateLabel}</td><td>${e.shift??"—"}</td><td>${training}</td><td>${e.weight??"—"}</td><td>${e.steps??"—"}</td><td>${e.protein??"—"}</td><td>${e.calories??"—"}</td><td class="actions"><button class="secondary" data-edit="${d}">Edit</button></td>`;$("rows").appendChild(tr)}
+ $("rows").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>{edit(b.dataset.edit);showTab("daily")});
+ const latest=dates.length?entries[dates[0]]:null;$("latestWeight").textContent=latest?.weight!=null?fmt(latest.weight,1)+" kg":"—";$("change").textContent=latest?.weight!=null?((latest.weight-97)>0?"+":"")+fmt(latest.weight-97,1)+" kg":"—";
+ const today=new Date(),recent=[];for(let i=0;i<7;i++){const d=new Date(today);d.setDate(today.getDate()-i);const k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");if(entries[k])recent.push(entries[k])}
+ for(const [id,key,dp] of [["avgCalories","calories",0],["avgProtein","protein",0]]){const a=avg(recent,key);$(id).textContent=a===null?"—":fmt(a,dp)}$("weekGym").textContent=recent.filter(e=>e.gym).length;$("weekBjj").textContent=recent.filter(e=>e.bjj).length;$("coverage").textContent=dates.length?`${dates.length} check-in${dates.length===1?"":"s"} saved on this device. Latest entry: ${dates[0]}.`:"No entries yet.";
+ fillSelectors(dates);renderPeriod("week");renderPeriod("month");renderPeriod("year");
+}
+function showTab(name){document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));$(name+"Panel").classList.add("active")}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+function fillSelectors(dates){const weeks=new Set(),months=new Set(),years=new Set();for(const d of dates){const dt=new Date(d+"T12:00:00");const day=(dt.getDay()+6)%7;const monday=new Date(dt);monday.setDate(dt.getDate()-day);const wk=monday.toISOString().slice(0,10);weeks.add(wk);months.add(d.slice(0,7));years.add(d.slice(0,4))}const today=new Date();const mon=new Date(today);mon.setDate(today.getDate()-((today.getDay()+6)%7));const currentWeek=mon.getFullYear()+"-"+String(mon.getMonth()+1).padStart(2,"0")+"-"+String(mon.getDate()).padStart(2,"0");weeks.add(currentWeek);months.add(today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0"));years.add(String(today.getFullYear()));for(const [id,vals,selected] of [["weekSelect",[...weeks].sort().reverse(),currentWeek],["monthSelect",[...months].sort().reverse(),today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0")],["yearSelect",[...years].sort().reverse(),String(today.getFullYear())]]){const el=$(id),old=el.value;el.innerHTML="";vals.forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=id==="weekSelect"?new Date(v+"T12:00:00").toLocaleDateString(undefined,{day:"numeric",month:"short"})+" week":v;el.appendChild(o)});el.value=vals.includes(old)?old:(vals.includes(selected)?selected:vals[0])}}
+function renderPeriod(type){let selected,filtered=[],label="";if(type==="week"){selected=$("weekSelect").value;const start=new Date(selected+"T12:00:00"),end=new Date(start);end.setDate(start.getDate()+6);filtered=Object.keys(entries).filter(d=>d>=selected&&d<=end.toISOString().slice(0,10)).map(d=>entries[d]);label=selected+" to "+end.toISOString().slice(0,10)}else if(type==="month"){selected=$("monthSelect").value;filtered=Object.keys(entries).filter(d=>d.startsWith(selected)).map(d=>entries[d]);label=selected}else{selected=$("yearSelect").value;filtered=Object.keys(entries).filter(d=>d.startsWith(selected)).map(d=>entries[d]);label=selected}
+ const pre=type==="week"?"w":type==="month"?"m":"y";for(const [suffix,key,dp] of [["Weight","weight",1],["Steps","steps",0],["Protein","protein",0],["Calories","calories",0]]){const a=avg(filtered,key);$(pre+suffix).textContent=a===null?"—":fmt(a,dp)}$(pre+"Gym").textContent=filtered.filter(e=>e.gym).length;$(pre+"Bjj").textContent=filtered.filter(e=>e.bjj).length;$(pre+"Early").textContent=filtered.filter(e=>(e.shift||"").startsWith("Early")).length;$(pre+"Night").textContent=filtered.filter(e=>(e.shift||"").startsWith("Night")).length;$(pre+"Range").textContent=`${label} · ${filtered.length} logged day(s)`}
+["weekSelect","monthSelect","yearSelect"].forEach(id=>$(id).onchange=()=>renderPeriod(id==="weekSelect"?"week":id==="monthSelect"?"month":"year"));
+$("save").onclick=save;$("cancel").onclick=()=>{editing=null;$("formTitle").textContent="Daily check-in";$("save").textContent="Save daily check-in";$("cancel").style.display="none";for(const f of fields)$(f).value="";$("shift").value="";$("gym").checked=false;$("bjj").checked=false};
+render();
+</script>
+</body></html>
