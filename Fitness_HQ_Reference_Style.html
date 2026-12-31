@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101820">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Fitness HQ">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Fitness HQ</title>
+<style>
+:root{color-scheme:dark;--bg:#08100c;--card:#111d16;--line:#263b2d;--lime:#b7f43d;--text:#f4f8f2;--muted:#91a196;--input:#0d1711}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 82% 5%,#182b1d 0%,#08100c 42%);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:calc(18px + env(safe-area-inset-top)) 16px calc(30px + env(safe-area-inset-bottom));max-width:820px;margin-inline:auto}
+header{display:flex;align-items:center;gap:14px;margin:10px 0 24px}
+header:before{content:"⚡";display:grid;place-items:center;width:58px;height:58px;border-radius:19px;background:var(--lime);color:#15210c;font-size:30px;box-shadow:0 0 24px #b7f43d33}
+header h1{font-size:25px;letter-spacing:.02em;margin:0;font-weight:850}
+header:after{content:"PERSONAL PERFORMANCE";position:absolute;margin-left:72px;margin-top:-35px;color:var(--lime);font-size:10px;letter-spacing:.22em;font-weight:800}
+.tag{display:none}
+.sub{color:var(--muted);font-size:13px;margin:5px 0 18px}
+.card{background:linear-gradient(145deg,#142219,#101a14);border:1px solid var(--line);border-radius:28px;padding:20px;margin:14px 0;box-shadow:0 8px 26px #00000012}
+h2{font-size:18px;margin:0 0 15px;font-weight:750}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field label{display:block;color:var(--muted);font-size:11px;letter-spacing:.08em;margin:0 0 7px}
+.field input,.field select{width:100%;height:50px;border-radius:12px;border:1px solid var(--line);background:var(--input);color:var(--text);font-size:17px;padding:0 12px;outline:none}
+.field input:focus,.field select:focus{border-color:var(--lime)}
+.checks{display:flex;gap:10px;flex-wrap:wrap}
+.check{display:flex;align-items:center;gap:8px;background:#142219;border:1px solid var(--line);border-radius:13px;padding:12px;flex:1;min-width:115px}
+.check input{width:18px;height:18px;accent-color:var(--lime)}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:18px 0 16px;padding-bottom:3px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;width:auto;margin:0;min-height:48px;padding:0 18px;font-size:13px;background:#142018;color:var(--muted);border:1px solid var(--line);border-radius:17px}
+.tabs button.active{background:var(--lime);color:#14200d;border-color:var(--lime)}
+.panel{display:none}.panel.active{display:block}
+.period-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.period-head select{background:var(--input);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;max-width:145px}
+.muted{color:var(--muted);font-size:12px}
+button{border:0;border-radius:13px;background:var(--lime);color:#17210e;font-size:15px;font-weight:750;min-height:48px;padding:0 16px;width:100%;margin-top:14px}
+.secondary{background:#26352b;color:var(--text)}.danger{background:#49272c;color:#ffd9dc}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stat{background:#142019;border:1px solid #26392c;border-radius:22px;padding:17px;min-width:0}
+.stat small{display:block;color:var(--muted);font-size:11px;letter-spacing:.1em;line-height:1.4}
+.stat strong{display:block;font-size:25px;margin-top:8px;color:var(--text)}
+.stat .lime{color:var(--lime)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:var(--muted);font-weight:600;padding:9px 5px;border-bottom:1px solid var(--line)}
+td{padding:11px 5px;border-bottom:1px solid var(--line);vertical-align:middle}
+.actions button{width:auto;min-height:32px;padding:0 9px;margin:0 2px;font-size:12px}
+.empty{color:var(--muted);font-size:13px;padding:10px 0}
+.hint{color:var(--muted);font-size:12px;line-height:1.5}
+.bar{height:8px;background:#29392e;border-radius:20px;overflow:hidden;margin-top:10px}
+.bar span{display:block;height:100%;background:var(--lime);width:0;border-radius:20px}
+.hero{padding:26px 23px 24px;background:linear-gradient(135deg,#16251b,#101b14);border:1px solid #304734;border-radius:30px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:260px;height:260px;border:40px solid #b7f43d0b;border-radius:50%;right:-100px;top:-130px}
+.eyebrow{color:var(--lime);font-size:11px;letter-spacing:.2em;font-weight:850}
+.hero h2{font-size:25px;line-height:1.28;margin:10px 0 12px;max-width:520px}
+.hero h2 span{color:var(--lime)}
+.hero p{color:var(--muted);font-size:15px;line-height:1.5;margin:0}
+.dashboard-stats{margin:16px 0}
+.dashboard-stats .stat{min-height:130px}
+.dashboard-stats .stat strong{font-size:29px}
+.section-kicker{color:var(--lime);font-size:11px;letter-spacing:.15em;font-weight:800}
+@media(max-width:390px){body{padding-left:12px;padding-right:12px}.card{padding:16px}.grid{gap:9px}.field input{font-size:16px}.tabs button{padding:0 15px}}
+</style>
+</head>
+<body>
+<header><h1>FITNESS HQ</h1><span class="tag">PERSONAL TRACKER</span></header>
+<p class="sub">Starting 8 January 2027 · Starting weight 97 kg · Goal 82–84 kg</p>
+
+<nav class="tabs" aria-label="Tracker views">
+ <button class="active" data-tab="dashboard">Dashboard</button><button data-tab="daily">Daily log</button><button data-tab="weekly">Weekly</button><button data-tab="monthly">Monthly</button><button data-tab="yearly">Year</button><button data-tab="progress">Progress</button><button data-tab="history">History</button>
+</nav>
+
+<div id="dashboardPanel" class="panel active">
+<section class="hero">
+<div class="eyebrow">THE DAILY WORK ADDS UP</div>
+<h2>Build the body. <span>Track the progress.</span></h2>
+<p>Your training and nutrition command centre. Small wins, repeated consistently.</p>
+</section>
+<section class="stats dashboard-stats">
+ <div class="stat"><small>LATEST WEIGHT</small><strong id="dashWeight">—</strong><small>kg · latest entry</small></div>
+ <div class="stat"><small>CHANGE FROM START</small><strong id="dashChange">—</strong><small>kg · first logged weight</small></div>
+ <div class="stat"><small>GYM SESSIONS</small><strong id="dashGym">0</strong><small>logged sessions</small></div>
+ <div class="stat"><small>BJJ SESSIONS</small><strong id="dashBjj">0</strong><small>logged sessions</small></div>
+ <div class="stat"><small>GOAL WEIGHT</small><strong class="lime">83 kg</strong><small>current reference goal</small></div>
+ <div class="stat"><small>DAYS LOGGED · STREAK</small><strong id="dashStreak">0</strong><small id="dashStreakNote">consecutive days</small></div>
+</section>
+<section class="card">
+<div class="period-head"><h2>Weight trend</h2><select id="dashChartRange" aria-label="Weight graph range"><option value="30">30D</option><option value="90">90D</option><option value="all">ALL</option></select></div>
+<div id="dashWeightChart" style="width:100%;min-height:150px"></div>
+<p class="hint" id="dashChartNote">Your weight graph will appear here once you log a weight.</p>
+</section>
+<section class="card">
+<h2>Weight-loss goal progress</h2>
+<div class="stats">
+ <div class="stat"><small>GOAL ACHIEVED</small><strong class="lime" id="dashGoalPct">—</strong><div class="bar"><span id="dashGoalBar"></span></div></div>
+ <div class="stat"><small>REMAINING TO 83 KG</small><strong id="dashRemaining">—</strong><small>kg to goal midpoint</small></div>
+</div>
+<p class="hint" id="dashGoalNote">Progress is calculated from your first recorded weight and latest recorded weight.</p>
+</section>
+</div>
+
+<div id="dailyPanel" class="panel">
+<section class="card">
+<h2 id="formTitle">Daily check-in</h2>
+<div class="field" style="margin-bottom:12px"><label for="date">DATE</label><input id="date" type="date" value="2027-01-08"></div>
+<div class="grid">
+ <div class="field"><label for="weight">WEIGHT · KG</label><input id="weight" type="number" inputmode="decimal" step="0.1" min="0" placeholder="97.0"></div>
+ <div class="field"><label for="steps">STEPS</label><input id="steps" type="number" inputmode="numeric" step="1" min="0" placeholder="8000"></div>
+ <div class="field"><label for="protein">PROTEIN · G</label><input id="protein" type="number" inputmode="numeric" step="1" min="0" placeholder="160"></div>
+ <div class="field"><label for="calories">CALORIES · KCAL</label><input id="calories" type="number" inputmode="numeric" step="1" min="0" placeholder="2200"></div>
+ <div class="field"><label for="sleep">SLEEP · HOURS</label><input id="sleep" type="number" inputmode="decimal" step="0.5" min="0" max="24" placeholder="7.5"></div>
+</div>
+<div style="margin-top:16px"><label style="display:block;color:var(--muted);font-size:12px;margin-bottom:8px">TRAINING SESSIONS</label><div class="checks"><label class="check"><input id="gym" type="checkbox"> <strong>🏋️ Gym</strong></label><label class="check"><input id="bjj" type="checkbox"> <strong>🥋 BJJ</strong></label></div></div>
+<button id="save">Save daily check-in</button>
+<button id="cancel" class="secondary" style="display:none">Cancel edit</button>
+<p class="hint">Save one entry per date. You can edit it later. Your entries stay in this browser on this device. Export a backup from History before clearing browser data or changing devices.</p>
+</section>
+
+<section class="card">
+<h2>Progress snapshot</h2>
+<div class="stats">
+ <div class="stat"><small>LATEST WEIGHT</small><strong id="latestWeight">—</strong></div>
+ <div class="stat"><small>CHANGE FROM 97 KG</small><strong id="change">—</strong></div>
+ <div class="stat"><small>7-DAY AVG CALORIES</small><strong id="avgCalories">—</strong></div>
+ <div class="stat"><small>7-DAY AVG PROTEIN</small><strong id="avgProtein">—</strong></div>
+ <div class="stat"><small>GYM · LAST 7 DAYS</small><strong id="weekGym">0</strong></div>
+ <div class="stat"><small>BJJ · LAST 7 DAYS</small><strong id="weekBjj">0</strong></div>
+</div>
+<p class="hint" id="coverage" style="margin:12px 0 0">No entries yet.</p>
+</section>
+
+<section class="card" id="insightsCard">
+<h2>Targets & consistency</h2>
+<p class="hint">Your daily targets are editable. Progress is calculated from entries you've actually saved.</p>
+<div class="grid" style="margin-bottom:12px">
+ <div class="field"><label for="targetCalories">CALORIE TARGET</label><input id="targetCalories" type="number" min="500" step="50" value="2200"></div>
+ <div class="field"><label for="targetProtein">PROTEIN TARGET · G</label><input id="targetProtein" type="number" min="1" step="5" value="160"></div>
+ <div class="field"><label for="targetSteps">STEP TARGET</label><input id="targetSteps" type="number" min="1" step="500" value="8000"></div>
+ <div class="field"><label for="targetWeight">GOAL MIDPOINT · KG</label><input id="targetWeight" type="number" min="30" max="250" step="0.5" value="83"></div>
+</div>
+<div class="stats">
+ <div class="stat"><small>LOGGING STREAK</small><strong id="streak">0 days</strong></div>
+ <div class="stat"><small>LOGGED DAYS · LAST 7</small><strong id="logged7">0 / 7</strong></div>
+ <div class="stat"><small>WEIGHT GOAL PROGRESS</small><strong id="goalProgress">—</strong><div class="bar"><span id="goalBar"></span></div></div>
+ <div class="stat"><small>7-DAY PROTEIN TARGET HIT</small><strong id="proteinHit">—</strong><div class="bar"><span id="proteinBar"></span></div></div>
+</div>
+<p class="hint" id="insightNote" style="margin-top:12px">Log daily entries to build your consistency picture.</p>
+</section>
+
+</div>
+<div id="progressPanel" class="panel">
+<section class="card">
+ <div class="period-head"><h2>Weight loss graph</h2>
+  <select id="chartRange" aria-label="Graph date range"><option value="30">30 days</option><option value="90" selected>90 days</option><option value="all">All time</option></select>
+ </div>
+ <div class="stats" style="margin-bottom:12px">
+  <div class="stat"><small>FIRST RECORDED</small><strong id="chartFirst">—</strong></div>
+  <div class="stat"><small>LATEST RECORDED</small><strong id="chartLatest">—</strong></div>
+  <div class="stat"><small>CHANGE</small><strong id="chartChange">—</strong></div>
+  <div class="stat"><small>TO 83 KG MIDPOINT</small><strong id="chartToGoal">—</strong></div>
+ </div>
+ <div id="weightChart" style="width:100%;min-height:230px"></div>
+ <p class="hint" id="chartNote">Add weight entries on different dates to build your graph. Only recorded weigh-ins are plotted.</p>
+</section>
+</div>
+<div id="weeklyPanel" class="panel"><section class="card"><div class="period-head"><h2>Weekly overview</h2><select id="weekSelect" aria-label="Choose week"></select></div><div class="stats">
+ <div class="stat"><small>GYM SESSIONS</small><strong id="wGym">0</strong></div><div class="stat"><small>BJJ SESSIONS</small><strong id="wBjj">0</strong></div>
+ <div class="stat"><small>AVG WEIGHT · KG</small><strong id="wWeight">—</strong></div><div class="stat"><small>AVG STEPS</small><strong id="wSteps">—</strong></div>
+ <div class="stat"><small>AVG PROTEIN · G</small><strong id="wProtein">—</strong></div><div class="stat"><small>AVG CALORIES</small><strong id="wCalories">—</strong></div>
+ </div><p class="hint" id="wRange"></p></section></div>
+<div id="monthlyPanel" class="panel"><section class="card"><div class="period-head"><h2>Monthly overview</h2><select id="monthSelect" aria-label="Choose month"></select></div><div class="stats">
+ <div class="stat"><small>GYM SESSIONS</small><strong id="mGym">0</strong></div><div class="stat"><small>BJJ SESSIONS</small><strong id="mBjj">0</strong></div>
+ <div class="stat"><small>AVG WEIGHT · KG</small><strong id="mWeight">—</strong></div><div class="stat"><small>AVG STEPS</small><strong id="mSteps">—</strong></div>
+ <div class="stat"><small>AVG PROTEIN · G</small><strong id="mProtein">—</strong></div><div class="stat"><small>AVG CALORIES</small><strong id="mCalories">—</strong></div>
+ </div><p class="hint" id="mRange"></p></section></div>
+<div id="yearlyPanel" class="panel"><section class="card"><div class="period-head"><h2>Year overview</h2><select id="yearSelect" aria-label="Choose year"></select></div><div class="stats">
+ <div class="stat"><small>GYM SESSIONS</small><strong id="yGym">0</strong></div><div class="stat"><small>BJJ SESSIONS</small><strong id="yBjj">0</strong></div>
+ <div class="stat"><small>AVG WEIGHT · KG</small><strong id="yWeight">—</strong></div><div class="stat"><small>AVG STEPS</small><strong id="ySteps">—</strong></div>
+ <div class="stat"><small>AVG PROTEIN · G</small><strong id="yProtein">—</strong></div><div class="stat"><small>AVG CALORIES</small><strong id="yCalories">—</strong></div>
+ </div><p class="hint" id="yRange"></p></section></div>
+<div id="historyPanel" class="panel"><section class="card"><h2>Historical sessions & check-ins</h2><p class="hint">Every saved date, including Gym and BJJ sessions. Use Edit to update an entry.</p><div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Training</th><th>Kg</th><th>Steps</th><th>Protein</th><th>kcal</th><th>Sleep</th><th></th></tr></thead><tbody id="rows"></tbody></table></div><div id="empty" class="empty">Your saved check-ins and sessions will appear here.</div></section>
+
+<section class="card">
+<h2>Backup & restore</h2>
+<p class="hint">Export a copy of your check-ins before changing devices or clearing browser data. Importing merges dates and keeps existing entries unless the backup contains the same date.</p>
+<button id="exportData" class="secondary">Export my data backup</button>
+<div class="field" style="margin-top:12px"><label for="importData">RESTORE FROM BACKUP (.JSON)</label><input id="importData" type="file" accept=".json,application/json"></div>
+<p class="hint" id="backupStatus" aria-live="polite"></p>
+</section>
+
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const KEY="fitnessHQEntriesV1";
+let entries=JSON.parse(localStorage.getItem(KEY)||"{}");
+let editing=null;
+const fields=["weight","steps","protein","calories","sleep"];
+function extras(){return {gym:$("gym").checked,bjj:$("bjj").checked}}
+const fmt=(n,d=0)=>Number.isFinite(n)?n.toFixed(d):"—";
+function saveStore(){localStorage.setItem(KEY,JSON.stringify(entries));render()}
+function values(){let o={};for(const f of fields){const v=$(f).value.trim();o[f]=v===""?null:Number(v)}return o}
+function save(){const date=$("date").value;if(!date){alert("Choose a date.");return}
+ const v=values();if(fields.every(f=>v[f]===null)){alert("Enter at least one measurement.");return}
+ for(const f of fields){if(v[f]!==null&&(!Number.isFinite(v[f])||v[f]<0)){alert("Please enter valid non-negative numbers.");return}}
+ entries[date]={...v,...extras()};editing=null;$("formTitle").textContent="Daily check-in";$("save").textContent="Save daily check-in";$("cancel").style.display="none";saveStore()}
+function edit(date){const e=entries[date];$("date").value=date;for(const f of fields)$(f).value=e[f]??"";$("gym").checked=!!e.gym;$("bjj").checked=!!e.bjj;editing=date;$("formTitle").textContent="Edit check-in";$("save").textContent="Update check-in";$("cancel").style.display="block";window.scrollTo({top:0,behavior:"smooth"})}
+function removeEntry(date){if(confirm("Delete this check-in?")){delete entries[date];saveStore()}}
+function avg(arr,key){const a=arr.map(x=>x[key]).filter(x=>x!==null&&x!==undefined&&Number.isFinite(x));return a.length?a.reduce((s,x)=>s+x,0)/a.length:null}
+function render(){
+ const dates=Object.keys(entries).sort().reverse();$("rows").innerHTML="";$("empty").style.display=dates.length?"none":"block";
+ for(const d of dates){const e=entries[d],tr=document.createElement("tr");const dateLabel=new Date(d+"T12:00:00").toLocaleDateString(undefined,{day:"2-digit",month:"short",year:"2-digit"});const training=[e.gym?"Gym":"",e.bjj?"BJJ":""].filter(Boolean).join(" + ")||"—";tr.innerHTML=`<td>${dateLabel}</td><td>${training}</td><td>${e.weight??"—"}</td><td>${e.steps??"—"}</td><td>${e.protein??"—"}</td><td>${e.calories??"—"}</td><td>${e.sleep!=null?e.sleep+"h":"—"}</td><td class="actions"><button class="secondary" data-edit="${d}">Edit</button></td>`;$("rows").appendChild(tr)}
+ $("rows").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>{edit(b.dataset.edit);showTab("daily")});
+ const latest=dates.length?entries[dates[0]]:null;$("latestWeight").textContent=latest?.weight!=null?fmt(latest.weight,1)+" kg":"—";$("change").textContent=latest?.weight!=null?((latest.weight-97)>0?"+":"")+fmt(latest.weight-97,1)+" kg":"—";
+ const today=new Date(),recent=[];for(let i=0;i<7;i++){const d=new Date(today);d.setDate(today.getDate()-i);const k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");if(entries[k])recent.push(entries[k])}
+ for(const [id,key,dp] of [["avgCalories","calories",0],["avgProtein","protein",0]]){const a=avg(recent,key);$(id).textContent=a===null?"—":fmt(a,dp)}$("weekGym").textContent=recent.filter(e=>e.gym).length;$("weekBjj").textContent=recent.filter(e=>e.bjj).length;$("coverage").textContent=dates.length?`${dates.length} check-in${dates.length===1?"":"s"} saved on this device. Latest entry: ${dates[0]}.`:"No entries yet.";
+ fillSelectors(dates);renderPeriod("week");renderPeriod("month");renderPeriod("year");renderWeightChart();renderInsights();renderDashboard();
+}
+
+function renderWeightChart(){
+ const all=Object.keys(entries).sort().filter(d=>entries[d].weight!==null&&entries[d].weight!==undefined&&Number.isFinite(entries[d].weight));
+ const range=$("chartRange").value;
+ let dates=all;
+ if(range!=="all"&&all.length){const latest=new Date(all[all.length-1]+"T12:00:00");const cutoff=new Date(latest);cutoff.setDate(cutoff.getDate()-Number(range));const cut=cutoff.getFullYear()+"-"+String(cutoff.getMonth()+1).padStart(2,"0")+"-"+String(cutoff.getDate()).padStart(2,"0");dates=all.filter(d=>d>=cut)}
+ const points=dates.map(d=>({date:d,weight:entries[d].weight}));
+ const fmtDate=d=>new Date(d+"T12:00:00").toLocaleDateString(undefined,{day:"numeric",month:"short"});
+ $("chartFirst").textContent=points.length?fmt(points[0].weight,1)+" kg":"—";
+ $("chartLatest").textContent=points.length?fmt(points[points.length-1].weight,1)+" kg":"—";
+ const delta=points.length>1?points[points.length-1].weight-points[0].weight:null;
+ $("chartChange").textContent=delta===null?"—":(delta>0?"+":"")+fmt(delta,1)+" kg";
+ $("chartToGoal").textContent=points.length?fmt(points[points.length-1].weight-83,1)+" kg":"—";
+ if(!points.length){$("weightChart").innerHTML='<div class="empty">No weight entries in this range yet. Save a weigh-in to start your graph.</div>';return}
+ const W=600,H=250,L=46,R=16,T=18,B=38,innerW=W-L-R,innerH=H-T-B;
+ const vals=points.map(p=>p.weight), min=Math.floor((Math.min(...vals,83)-1)*2)/2,max=Math.ceil((Math.max(...vals,83)+1)*2)/2;
+ const x=i=>L+(points.length===1?innerW/2:i/(points.length-1)*innerW),y=v=>T+(max-v)/(max-min)*innerH;
+ const path=points.map((p,i)=>(i?"L":"M")+x(i).toFixed(1)+" "+y(p.weight).toFixed(1)).join(" ");
+ const ticks=[min,(min+max)/2,max];
+ const grid=ticks.map(v=>`<line x1="${L}" y1="${y(v)}" x2="${W-R}" y2="${y(v)}" stroke="#344454" stroke-width="1"/><text x="${L-8}" y="${y(v)+4}" fill="#a8b6c5" font-size="12" text-anchor="end">${v.toFixed(1)}</text>`).join("");
+ const targetY=y(83);
+ const target=(83>=min&&83<=max)?`<line x1="${L}" y1="${targetY}" x2="${W-R}" y2="${targetY}" stroke="#e5b454" stroke-width="1.5" stroke-dasharray="5 5"/><text x="${W-R}" y="${targetY-7}" fill="#e5b454" font-size="11" text-anchor="end">83 kg goal midpoint</text>`:"";
+ const dots=points.map((p,i)=>`<circle cx="${x(i)}" cy="${y(p.weight)}" r="4" fill="#19b7a5"><title>${fmtDate(p.date)}: ${fmt(p.weight,1)} kg</title></circle>`).join("");
+ const first=fmtDate(points[0].date),last=fmtDate(points[points.length-1].date);
+ $("weightChart").innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Weight trend graph" style="display:block;width:100%;height:auto;overflow:visible">${grid}${target}<path d="${path}" fill="none" stroke="#19b7a5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${dots}<text x="${L}" y="${H-10}" fill="#a8b6c5" font-size="12">${first}</text><text x="${W-R}" y="${H-10}" fill="#a8b6c5" font-size="12" text-anchor="end">${last}</text></svg>`;
+ $("chartNote").textContent=`${points.length} recorded weigh-in${points.length===1?"":"s"} plotted. The dashed line marks 83 kg, the midpoint of your 82–84 kg goal.`;
+}
+
+
+const TARGET_KEY="fitnessHQTargetsV1";
+let targets={calories:2200,protein:160,steps:8000,weight:83};
+try{targets={...targets,...JSON.parse(localStorage.getItem(TARGET_KEY)||"{}")}}catch(e){}
+function saveTargets(){targets={calories:Number($("targetCalories").value)||2200,protein:Number($("targetProtein").value)||160,steps:Number($("targetSteps").value)||8000,weight:Number($("targetWeight").value)||83};localStorage.setItem(TARGET_KEY,JSON.stringify(targets));renderInsights()}
+function pct(value,target){return value==null||!target?0:Math.max(0,Math.min(100,value/target*100))}
+function renderInsights(){
+ const ids=[["targetCalories","calories"],["targetProtein","protein"],["targetSteps","steps"],["targetWeight","weight"]];
+ ids.forEach(([id,k])=>{if(document.activeElement!==$(id))$(id).value=targets[k]});
+ const today=new Date();today.setHours(12,0,0,0);
+ const keyFor=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+ let streak=0;let startOffset=entries[keyFor(today)]?0:1;for(let i=startOffset;i<365;i++){const d=new Date(today);d.setDate(today.getDate()-i);if(entries[keyFor(d)])streak++;else break}
+ $("streak").textContent=streak+" day"+(streak===1?"":"s");
+ let logged=0,proteinDays=0;for(let i=0;i<7;i++){const d=new Date(today);d.setDate(today.getDate()-i);const e=entries[keyFor(d)];if(e){logged++;if(e.protein!=null&&e.protein>=targets.protein)proteinDays++}}
+ $("logged7").textContent=logged+" / 7";$("proteinHit").textContent=proteinDays+" / "+logged;
+ $("proteinBar").style.width=(logged?proteinDays/logged*100:0)+"%";
+ const weights=Object.keys(entries).sort().filter(d=>entries[d].weight!=null&&Number.isFinite(entries[d].weight));
+ if(weights.length){const latest=entries[weights[weights.length-1]].weight;const start=97;const progress=Math.max(0,Math.min(100,(start-latest)/(start-targets.weight)*100));$("goalProgress").textContent=progress.toFixed(0)+"%";$("goalBar").style.width=progress+"%";$("insightNote").textContent="Latest recorded weight: "+latest.toFixed(1)+" kg. Goal midpoint: "+targets.weight.toFixed(1)+" kg. Streak counts consecutive calendar days with a saved entry."}
+ else{$("goalProgress").textContent="—";$("goalBar").style.width="0%";$("insightNote").textContent="Add a weigh-in to see progress towards your goal. Streak counts consecutive calendar days with a saved entry."}
+}
+["targetCalories","targetProtein","targetSteps","targetWeight"].forEach(id=>$(id).addEventListener("change",saveTargets));
+$("exportData").onclick=()=>{const payload={app:"Fitness HQ",version:1,exportedAt:new Date().toISOString(),entries,targets};const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="fitness-hq-backup-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);$("backupStatus").textContent="Backup exported. Keep the JSON file somewhere safe."};
+$("importData").onchange=async ev=>{const file=ev.target.files?.[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!data.entries||typeof data.entries!=="object")throw new Error("This file does not look like a Fitness HQ backup.");if(!confirm("Restore this backup? Entries from the backup will replace matching dates and other dates will be kept."))return;entries={...entries,...data.entries};if(data.targets){targets={...targets,...data.targets};localStorage.setItem(TARGET_KEY,JSON.stringify(targets))}saveStore();renderInsights();$("backupStatus").textContent="Backup restored and merged successfully."}catch(err){$("backupStatus").textContent="Could not restore: "+err.message}finally{ev.target.value=""}};
+
+
+function renderDashboard(){
+ const dates=Object.keys(entries).sort();
+ const weighted=dates.filter(d=>entries[d].weight!=null&&Number.isFinite(entries[d].weight));
+ const first=weighted.length?entries[weighted[0]].weight:null;
+ const latest=weighted.length?entries[weighted[weighted.length-1]].weight:null;
+ $("dashWeight").textContent=latest==null?"—":latest.toFixed(1);
+ $("dashChange").textContent=first==null?"—":((latest-first)>0?"+":"")+(latest-first).toFixed(1);
+ $("dashGym").textContent=dates.filter(d=>entries[d].gym).length;
+ $("dashBjj").textContent=dates.filter(d=>entries[d].bjj).length;
+ const today=new Date();today.setHours(12,0,0,0);
+ const key=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+ let offset=entries[key(today)]?0:1,streak=0;
+ for(let i=offset;i<366;i++){const d=new Date(today);d.setDate(today.getDate()-i);if(entries[key(d)])streak++;else break}
+ $("dashStreak").textContent=String(streak);
+ $("dashStreakNote").textContent=streak===1?"consecutive day":"consecutive days";
+ const goal=83;
+ if(first!=null&&latest!=null&&first>goal){
+   const p=Math.max(0,Math.min(100,(first-latest)/(first-goal)*100));
+   $("dashGoalPct").textContent=p.toFixed(1)+"%";
+   $("dashGoalBar").style.width=p+"%";
+   $("dashRemaining").textContent=Math.max(0,latest-goal).toFixed(1);
+   $("dashGoalNote").textContent="You've achieved "+p.toFixed(1)+"% of the weight loss needed from "+first.toFixed(1)+" kg to "+goal+" kg. Progress can exceed 100% if you pass the goal.";
+ } else if(latest!=null){
+   $("dashGoalPct").textContent=latest<=goal?"100%":"—";
+   $("dashGoalBar").style.width=latest<=goal?"100%":"0%";
+   $("dashRemaining").textContent=Math.max(0,latest-goal).toFixed(1);
+   $("dashGoalNote").textContent="Your first logged weight must be above 83 kg to calculate percentage of weight-loss goal achieved.";
+ } else {
+   $("dashGoalPct").textContent="—";$("dashGoalBar").style.width="0%";$("dashRemaining").textContent="—";
+ }
+ renderDashChart();
+}
+function renderDashChart(){
+ const range=$("dashChartRange").value;
+ const all=Object.keys(entries).sort().filter(d=>entries[d].weight!=null&&Number.isFinite(entries[d].weight));
+ let ds=all;
+ if(range!=="all"&&all.length){const latest=new Date(all[all.length-1]+"T12:00:00");latest.setDate(latest.getDate()-Number(range));const cut=latest.getFullYear()+"-"+String(latest.getMonth()+1).padStart(2,"0")+"-"+String(latest.getDate()).padStart(2,"0");ds=all.filter(d=>d>=cut)}
+ if(!ds.length){$("dashWeightChart").innerHTML="";$("dashChartNote").textContent="Your weight graph will appear here once you log a weight.";return}
+ const vals=ds.map(d=>entries[d].weight),W=600,H=170,L=38,R=12,T=10,B=25,min=Math.floor(Math.min(...vals,83)-1),max=Math.ceil(Math.max(...vals,83)+1),x=i=>L+(ds.length===1?(W-L-R)/2:i/(ds.length-1)*(W-L-R)),y=v=>T+(max-v)/(max-min)*(H-T-B);
+ const path=vals.map((v,i)=>(i?"L":"M")+x(i)+" "+y(v)).join(" ");
+ $("dashWeightChart").innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto"><line x1="${L}" y1="${y(83)}" x2="${W-R}" y2="${y(83)}" stroke="#b7f43d" stroke-dasharray="5 5" opacity=".6"/><path d="${path}" fill="none" stroke="#b7f43d" stroke-width="4" stroke-linecap="round"/>${vals.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="#b7f43d"/>`).join("")}</svg>`;
+ $("dashChartNote").textContent=ds.length+" recorded weigh-in"+(ds.length===1?"":"s")+" · 83 kg goal midpoint";
+}
+$("dashChartRange").addEventListener("change",renderDashChart);
+
+function showTab(name){document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));$(name+"Panel").classList.add("active")}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+function fillSelectors(dates){const weeks=new Set(),months=new Set(),years=new Set();for(const d of dates){const dt=new Date(d+"T12:00:00");const day=(dt.getDay()+6)%7;const monday=new Date(dt);monday.setDate(dt.getDate()-day);const wk=monday.toISOString().slice(0,10);weeks.add(wk);months.add(d.slice(0,7));years.add(d.slice(0,4))}const today=new Date();const mon=new Date(today);mon.setDate(today.getDate()-((today.getDay()+6)%7));const currentWeek=mon.getFullYear()+"-"+String(mon.getMonth()+1).padStart(2,"0")+"-"+String(mon.getDate()).padStart(2,"0");weeks.add(currentWeek);months.add(today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0"));years.add(String(today.getFullYear()));for(const [id,vals,selected] of [["weekSelect",[...weeks].sort().reverse(),currentWeek],["monthSelect",[...months].sort().reverse(),today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0")],["yearSelect",[...years].sort().reverse(),String(today.getFullYear())]]){const el=$(id),old=el.value;el.innerHTML="";vals.forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=id==="weekSelect"?new Date(v+"T12:00:00").toLocaleDateString(undefined,{day:"numeric",month:"short"})+" week":v;el.appendChild(o)});el.value=vals.includes(old)?old:(vals.includes(selected)?selected:vals[0])}}
+function renderPeriod(type){let selected,filtered=[],label="";if(type==="week"){selected=$("weekSelect").value;const start=new Date(selected+"T12:00:00"),end=new Date(start);end.setDate(start.getDate()+6);filtered=Object.keys(entries).filter(d=>d>=selected&&d<=end.toISOString().slice(0,10)).map(d=>entries[d]);label=selected+" to "+end.toISOString().slice(0,10)}else if(type==="month"){selected=$("monthSelect").value;filtered=Object.keys(entries).filter(d=>d.startsWith(selected)).map(d=>entries[d]);label=selected}else{selected=$("yearSelect").value;filtered=Object.keys(entries).filter(d=>d.startsWith(selected)).map(d=>entries[d]);label=selected}
+ const pre=type==="week"?"w":type==="month"?"m":"y";for(const [suffix,key,dp] of [["Weight","weight",1],["Steps","steps",0],["Protein","protein",0],["Calories","calories",0],["Sleep","sleep",1]]){const a=avg(filtered,key);$(pre+suffix).textContent=a===null?"—":fmt(a,dp)}$(pre+"Gym").textContent=filtered.filter(e=>e.gym).length;$(pre+"Bjj").textContent=filtered.filter(e=>e.bjj).length;$(pre+"Range").textContent=`${label} · ${filtered.length} logged day(s)`}
+$("chartRange").onchange=renderWeightChart;
+["weekSelect","monthSelect","yearSelect"].forEach(id=>$(id).onchange=()=>renderPeriod(id==="weekSelect"?"week":id==="monthSelect"?"month":"year"));
+$("save").onclick=save;$("cancel").onclick=()=>{editing=null;$("formTitle").textContent="Daily check-in";$("save").textContent="Save daily check-in";$("cancel").style.display="none";for(const f of fields)$(f).value="";$("gym").checked=false;$("bjj").checked=false};
+render();
+</script>
+</body></html>
