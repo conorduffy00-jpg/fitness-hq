@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101713">
+<title>Fitness HQ | Progress Tracker</title>
+<style>
+:root{--bg:#0b100e;--panel:#141d18;--panel2:#19251e;--line:#29372e;--text:#f2f7f3;--muted:#91a197;--lime:#b8f34a;--lime2:#8edb26;--orange:#ffad5c;--red:#ff6b6b;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#253b2b 0,transparent 36%),var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:980px;margin:auto;padding:22px 16px 48px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:11px}.mark{width:42px;height:42px;border-radius:13px;background:var(--lime);color:#10170d;display:grid;place-items:center;font-size:23px;font-weight:900}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--lime);font-weight:800}.brand h1{font-size:20px;letter-spacing:.5px;margin:0}.date-pill{border:1px solid var(--line);background:#121a15;border-radius:30px;padding:8px 12px;color:var(--muted);font-size:12px}
+.hero{background:linear-gradient(120deg,#1d2b21,#111a15 70%);border:1px solid #304333;border-radius:24px;padding:22px;position:relative;overflow:hidden;margin-bottom:17px}.hero:after{content:"";position:absolute;width:190px;height:190px;border:26px solid #b8f34a12;border-radius:50%;right:-65px;top:-85px}.hero h2{margin:0 0 5px;font-size:24px}.hero p{margin:0;color:var(--muted)}.hero strong{color:var(--lime)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;min-width:0}.stat .label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}.stat .num{font-size:23px;font-weight:800;margin:5px 0 1px}.stat small{color:var(--muted);font-size:11px}.lime{color:var(--lime)}
+.tabs{display:flex;gap:7px;overflow:auto;padding:3px 0 12px;margin-bottom:4px}.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:9px 13px;border-radius:10px;font-weight:700;white-space:nowrap;cursor:pointer}.tab.active{background:var(--lime);border-color:var(--lime);color:#10170d}
+.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:14px}.cardhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:15px}.card h3{margin:0;font-size:16px}.sub{color:var(--muted);font-size:12px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field label{display:block;color:var(--muted);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;margin:0 0 6px}.field input{width:100%;background:#0d1410;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--text);font:inherit;outline:none}.field input:focus{border-color:var(--lime)}.actions{display:flex;gap:8px;margin-top:14px}.btn{border:0;border-radius:11px;padding:11px 15px;font-weight:800;cursor:pointer}.primary{background:var(--lime);color:#10170d}.secondary{background:#253329;color:var(--text);border:1px solid var(--line)}.danger{background:#3b2020;color:#ff9b9b;border:1px solid #613333}.hidden{display:none!important}.chartbox{height:205px;position:relative}.chartbox svg{width:100%;height:100%;overflow:visible}.chartnote{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:5px}.range{display:flex;gap:5px}.range button{font-size:11px;padding:6px 9px;border-radius:8px;background:#202b23;color:var(--muted);border:1px solid var(--line);cursor:pointer}.range button.active{color:#111;background:var(--lime);border-color:var(--lime)}
+.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:520px}th{text-align:left;color:var(--muted);font-size:10px;letter-spacing:.8px;text-transform:uppercase;padding:9px 7px;border-bottom:1px solid var(--line)}td{padding:12px 7px;border-bottom:1px solid #253129;font-size:13px}tr:last-child td{border-bottom:0}.rowactions{display:flex;gap:6px}.mini{padding:6px 9px;font-size:11px;border-radius:8px}.empty{text-align:center;color:var(--muted);padding:25px 10px}.goalbar{height:9px;background:#29352d;border-radius:20px;overflow:hidden;margin:12px 0 7px}.goalbar span{display:block;height:100%;background:linear-gradient(90deg,var(--lime2),var(--lime));border-radius:20px;width:0}.goalrow{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)}.section{display:none}.section.active{display:block}.notice{font-size:11px;color:var(--muted);margin-top:12px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--lime);color:#10170d;padding:10px 16px;border-radius:12px;font-weight:800;box-shadow:0 8px 30px #0008;display:none;z-index:5}
+@media(max-width:680px){.wrap{padding:16px 12px 36px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero h2{font-size:21px}.stat .num{font-size:21px}.card{padding:15px}.date-pill{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand"><div class="mark">⚡</div><div><div class="eyebrow">PERSONAL PERFORMANCE</div><h1>FITNESS HQ</h1></div></div><div class="date-pill" id="todayLabel"></div></header>
+<section class="hero"><div class="eyebrow">THE DAILY WORK ADDS UP</div><h2>Build the body. <strong>Track the progress.</strong></h2><p>Your training and nutrition command centre. Small wins, repeated consistently.</p></section>
+<div class="stats">
+<div class="stat"><div class="label">Latest weight</div><div class="num" id="latestWeight">—</div><small>kg · latest entry</small></div>
+<div class="stat"><div class="label">Change from start</div><div class="num" id="weightChange">—</div><small>kg · first logged weight</small></div>
+<div class="stat"><div class="label">Gym sessions</div><div class="num" id="gymCount">0</div><small>logged sessions</small></div>
+<div class="stat"><div class="label">BJJ sessions</div><div class="num" id="bjjCount">0</div><small>logged sessions</small></div>
+<div class="stat"><div class="label">Goal weight</div><div class="num lime">83 kg</div><small>current reference goal</small></div>
+</div>
+<nav class="tabs">
+<button class="tab active" data-tab="dashboard">Dashboard</button><button class="tab" data-tab="log">Daily log</button><button class="tab" data-tab="training">Training</button><button class="tab" data-tab="history">History</button><button class="tab" data-tab="progress">Progress</button>
+</nav>
+<section class="section active" id="dashboard">
+<div class="grid">
+<div class="card"><div class="cardhead"><h3>Weight trend</h3><div class="range"><button class="active" data-range="30">30D</button><button data-range="90">90D</button><button data-range="all">ALL</button></div></div><div class="chartbox" id="chart"></div><div class="chartnote"><span>Weight in kg</span><span>Goal line: 83 kg</span></div></div>
+<div class="card"><div class="cardhead"><h3>Latest check-in</h3><span class="sub" id="latestDate">No data yet</span></div><div id="latestSummary" class="empty">Add your first daily entry to get started.</div><button class="btn primary" onclick="showTab('log')">＋ Add daily entry</button></div>
+</div>
+<div class="card"><div class="cardhead"><h3>Goal progress</h3><span class="sub">83 kg target</span></div><div class="goalrow"><span id="goalStart">Starting point: —</span><strong id="goalPercent" class="lime">—</strong></div><div class="goalbar"><span id="goalFill"></span></div><div class="goalrow"><span id="goalRemaining">Log your weight to begin</span><span>83 kg</span></div></div>
+</section>
+<section class="section" id="log">
+<div class="card"><div class="cardhead"><h3 id="formTitle">＋ Add daily entry</h3><span class="sub">One check-in per date</span></div>
+<form id="entryForm"><div class="formgrid">
+<div class="field"><label for="entryDate">Date</label><input id="entryDate" type="date" required></div>
+<div class="field"><label for="weight">Weight (kg)</label><input id="weight" type="number" step=".1" min="30" max="300" placeholder="e.g. 97.0"></div>
+<div class="field"><label for="calories">Calories (kcal)</label><input id="calories" type="number" min="0" max="10000" placeholder="e.g. 2200"></div>
+<div class="field"><label for="protein">Protein (g)</label><input id="protein" type="number" min="0" max="500" placeholder="e.g. 160"></div>
+<div class="field"><label for="steps">Steps</label><input id="steps" type="number" min="0" max="100000" placeholder="e.g. 8500"></div>
+<div class="field"><label for="sessionType">Training session</label><select id="sessionType"><option value="">Rest day / no session</option><option value="Gym">Gym</option><option value="BJJ">BJJ</option></select></div>
+<div class="field"><label for="gymSplit">Gym split</label><select id="gymSplit"><option value="">Not applicable</option><option value="Push">Push</option><option value="Pull">Pull</option><option value="Legs">Legs</option></select></div>
+<div class="field" style="grid-column:1/-1"><label for="trained">What did you train?</label><input id="trained" type="text" maxlength="300" placeholder="e.g. Bench 4×5, incline DB press, triceps / BJJ drills and sparring"></div>
+</div><div class="actions"><button class="btn primary" type="submit" id="saveBtn">Save entry</button><button class="btn secondary hidden" type="button" id="cancelEdit">Cancel edit</button></div></form>
+<p class="notice">Leave a field blank if you did not track it. Entries are saved in this browser on this device.</p></div>
+</section>
+
+<section class="section" id="training">
+  <div class="grid">
+    <div class="card">
+      <div class="cardhead"><h3 id="trainingFormTitle">＋ Log a training session</h3><span class="sub">Gym or BJJ</span></div>
+      <form id="trainingForm">
+        <div class="formgrid">
+          <div class="field"><label for="trainingDate">Date</label><input id="trainingDate" type="date" required></div>
+          <div class="field"><label for="trainingKind">Session</label><select id="trainingKind" required><option value="Gym">Gym</option><option value="BJJ">BJJ</option></select></div>
+          <div class="field" id="trainingSplitWrap"><label for="trainingSplit">Gym split</label><select id="trainingSplit"><option value="Push">Push</option><option value="Pull">Pull</option><option value="Legs">Legs</option></select></div>
+          <div class="field"><label for="trainingDuration">Duration (minutes)</label><input id="trainingDuration" type="number" min="1" max="600" placeholder="e.g. 60"></div>
+          <div class="field" style="grid-column:1/-1"><label for="trainingNotes">What did you train?</label><input id="trainingNotes" type="text" maxlength="500" placeholder="Gym: exercises, sets and reps · BJJ: techniques, drilling, rounds"></div>
+        </div>
+        <div class="actions"><button class="btn primary" type="submit" id="trainingSaveBtn">Save session</button><button class="btn secondary hidden" type="button" id="trainingCancelEdit">Cancel edit</button></div>
+      </form>
+      <p class="notice">Training sessions are stored separately from daily nutrition and weight check-ins.</p>
+    </div>
+    <div class="card">
+      <div class="cardhead"><h3>Training totals</h3><span class="sub">All logged sessions</span></div>
+      <div class="stats" style="grid-template-columns:1fr 1fr;margin:0">
+        <div class="stat"><div class="label">Gym sessions</div><div class="num" id="trainingGymTotal">0</div></div>
+        <div class="stat"><div class="label">BJJ sessions</div><div class="num" id="trainingBjjTotal">0</div></div>
+        <div class="stat"><div class="label">Push</div><div class="num" id="trainingPushTotal">0</div></div>
+        <div class="stat"><div class="label">Pull</div><div class="num" id="trainingPullTotal">0</div></div>
+        <div class="stat"><div class="label">Legs</div><div class="num" id="trainingLegsTotal">0</div></div>
+        <div class="stat"><div class="label">Total sessions</div><div class="num" id="trainingAllTotal">0</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="cardhead"><h3>Session history</h3><span class="sub">Edit or delete individual sessions</span></div>
+    <div class="tablewrap" id="trainingHistory"></div>
+  </div>
+</section>
+
+<section class="section" id="history"><div class="card"><div class="cardhead"><h3>Entry history</h3><span class="sub">Edit or delete any entry</span></div><div class="tablewrap" id="historyTable"></div></div></section>
+<section class="section" id="progress"><div class="card"><div class="cardhead"><h3>Progress overview</h3><span class="sub">Based on saved entries</span></div><div id="progressStats"></div></div></section>
+</div><div class="toast" id="toast"></div>
+<script>
+const KEY='fitnessHQEntries_v2';let entries=JSON.parse(localStorage.getItem(KEY)||'[]');let editingId=null;let range='30';
+const $=id=>document.getElementById(id);
+const fmt=n=>Number(n).toLocaleString('en-IE');
+const dateFmt=s=>new Date(s+'T12:00:00').toLocaleDateString('en-IE',{day:'numeric',month:'short',year:'numeric'});
+function save(){localStorage.setItem(KEY,JSON.stringify(entries));render()}
+function sorted(){return [...entries].sort((a,b)=>a.date.localeCompare(b.date))}
+function showToast(t){$('toast').textContent=t;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',1900)}
+function showTab(name){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===name));if(name==='history')renderHistory();if(name==='progress')renderProgress()}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+document.querySelectorAll('[data-range]').forEach(b=>b.onclick=()=>{range=b.dataset.range;document.querySelectorAll('[data-range]').forEach(x=>x.classList.toggle('active',x===b));renderChart()});
+function render(){
+ const arr=sorted(),weights=arr.filter(x=>x.weight!==''&&x.weight!=null&&Number.isFinite(+x.weight));
+ $('gymCount').textContent=arr.filter(x=>x.sessionType==='Gym').length;
+ $('bjjCount').textContent=arr.filter(x=>x.sessionType==='BJJ').length;
+ if(weights.length){let first=+weights[0].weight,last=+weights[weights.length-1].weight,change=last-first;$('latestWeight').textContent=last.toFixed(1);$('weightChange').textContent=(change>0?'+':'')+change.toFixed(1);$('weightChange').style.color=change<0?'var(--lime)':change>0?'var(--orange)':'var(--text)';$('goalStart').textContent='Starting point: '+first.toFixed(1)+' kg';let total=first-83,done=first-last,pct=total>0?Math.max(0,Math.min(100,done/total*100)):0;$('goalPercent').textContent=pct.toFixed(0)+'%';$('goalFill').style.width=pct+'%';$('goalRemaining').textContent=last>83?(last-83).toFixed(1)+' kg to goal':(83-last).toFixed(1)+' kg below goal'}else{$('latestWeight').textContent='—';$('weightChange').textContent='—';$('goalStart').textContent='Starting point: —';$('goalPercent').textContent='—';$('goalFill').style.width='0%';$('goalRemaining').textContent='Log your weight to begin'}
+ const latest=arr[arr.length-1];$('latestDate').textContent=latest?dateFmt(latest.date):'No data yet';$('latestSummary').innerHTML=latest?`<div class="stats" style="grid-template-columns:1fr 1fr;margin:0 0 14px"><div class="stat"><div class="label">Weight</div><div class="num">${latest.weight!==''?latest.weight+' kg':'—'}</div></div><div class="stat"><div class="label">Calories</div><div class="num">${latest.calories!==''?fmt(latest.calories):'—'}</div></div><div class="stat"><div class="label">Protein</div><div class="num">${latest.protein!==''?latest.protein+' g':'—'}</div></div><div class="stat"><div class="label">Steps</div><div class="num">${latest.steps!==''?fmt(latest.steps):'—'}</div></div></div>`:'<div class="empty">Add your first daily entry to get started.</div>';
+ renderChart();renderHistory();renderProgress()
+}
+function renderChart(){
+ let data=sorted().filter(x=>x.weight!==''&&x.weight!=null);if(range!=='all'){let cutoff=new Date();cutoff.setDate(cutoff.getDate()-Number(range));let iso=cutoff.toISOString().slice(0,10);data=data.filter(x=>x.date>=iso)}
+ let box=$('chart');if(!data.length){box.innerHTML='<div class="empty">Your weight graph will appear here once you log a weight.</div>';return}
+ let vals=data.map(x=>+x.weight),min=Math.min(83,...vals)-1,max=Math.max(83,...vals)+1;if(max-min<2){max=min+2}let W=600,H=190,p=22,x=i=>p+(data.length===1?(W-2*p)/2:i*(W-2*p)/(data.length-1)),y=v=>H-p-(v-min)*(H-2*p)/(max-min);
+ let points=vals.map((v,i)=>`${x(i)},${y(v)}`).join(' '),goal=y(83);
+ box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Weight trend chart"><line x1="${p}" y1="${goal}" x2="${W-p}" y2="${goal}" stroke="#ffad5c" stroke-dasharray="5 5" opacity=".8"/><text x="${W-p}" y="${goal-6}" text-anchor="end" fill="#ffad5c" font-size="11">83 kg</text><polyline points="${points}" fill="none" stroke="#b8f34a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>${vals.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="4.5" fill="#b8f34a" stroke="#101713" stroke-width="2"><title>${data[i].date}: ${v} kg</title></circle>`).join('')}<text x="${p}" y="${H-2}" fill="#91a197" font-size="10">${data[0].date.slice(5)}</text><text x="${W-p}" y="${H-2}" text-anchor="end" fill="#91a197" font-size="10">${data[data.length-1].date.slice(5)}</text></svg>`
+}
+function renderHistory(){
+ let arr=sorted().reverse(),box=$('historyTable');if(!arr.length){box.innerHTML='<div class="empty">No entries yet. Add a check-in to build your history.</div>';return}
+ box.innerHTML='<table><thead><tr><th>Date</th><th>Weight</th><th>Calories</th><th>Protein</th><th>Steps</th><th>Session / training</th><th>Actions</th></tr></thead><tbody>'+arr.map(e=>`<tr><td>${dateFmt(e.date)}</td><td>${e.weight!==''?e.weight+' kg':'—'}</td><td>${e.calories!==''?fmt(e.calories):'—'}</td><td>${e.protein!==''?e.protein+' g':'—'}</td><td>${e.steps!==''?fmt(e.steps):'—'}</td><td>${e.sessionType?e.sessionType+(e.sessionType==='Gym'&&e.gymSplit?' · '+e.gymSplit:'')+(e.trained?' — '+e.trained:''):'—'}</td><td><div class="rowactions"><button class="btn secondary mini" onclick="editEntry('${e.id}')">Edit</button><button class="btn danger mini" onclick="deleteEntry('${e.id}')">Delete</button></div></td></tr>`).join('')+'</tbody></table>'
+}
+function renderProgress(){
+ let arr=sorted(),weights=arr.filter(e=>e.weight!==''&&e.weight!=null).map(e=>+e.weight),avg=(key)=>{let a=arr.filter(e=>e[key]!==''&&e[key]!=null).map(e=>+e[key]);return a.length?(a.reduce((s,n)=>s+n,0)/a.length):null};
+ let first=weights[0],last=weights[weights.length-1];$('progressStats').innerHTML=`<div class="stats" style="grid-template-columns:repeat(2,1fr)"><div class="stat"><div class="label">Weight entries</div><div class="num">${weights.length}</div></div><div class="stat"><div class="label">Overall change</div><div class="num">${weights.length>1?((last-first)>0?'+':'')+(last-first).toFixed(1)+' kg':'—'}</div></div><div class="stat"><div class="label">Average calories</div><div class="num">${avg('calories')===null?'—':fmt(Math.round(avg('calories')))}</div></div><div class="stat"><div class="label">Average protein</div><div class="num">${avg('protein')===null?'—':Math.round(avg('protein'))+' g'}</div></div><div class="stat"><div class="label">Average steps</div><div class="num">${avg('steps')===null?'—':fmt(Math.round(avg('steps')))}</div></div><div class="stat"><div class="label">Days logged</div><div class="num">${arr.length}</div></div><div class="stat"><div class="label">Gym sessions</div><div class="num">${arr.filter(e=>e.sessionType==='Gym').length}</div></div><div class="stat"><div class="label">BJJ sessions</div><div class="num">${arr.filter(e=>e.sessionType==='BJJ').length}</div></div><div class="stat"><div class="label">Push / Pull / Legs</div><div class="num">${arr.filter(e=>e.sessionType==='Gym'&&e.gymSplit).length}</div></div></div><p class="notice">Averages include only entries where that metric was recorded. No missing values are treated as zero.</p>`
+}
+function editEntry(id){let e=entries.find(x=>x.id===id);if(!e)return;editingId=id;$('entryDate').value=e.date;$('weight').value=e.weight;$('calories').value=e.calories;$('protein').value=e.protein;$('steps').value=e.steps;$('sessionType').value=e.sessionType||'';$('gymSplit').value=e.gymSplit||'';$('trained').value=e.trained||'';$('formTitle').textContent='✎ Edit daily entry';$('saveBtn').textContent='Update entry';$('cancelEdit').classList.remove('hidden');showTab('log');window.scrollTo({top:0,behavior:'smooth'})}
+function resetForm(){$('entryForm').reset();$('entryDate').value=new Date().toISOString().slice(0,10);editingId=null;$('formTitle').textContent='＋ Add daily entry';$('saveBtn').textContent='Save entry';$('cancelEdit').classList.add('hidden')}
+function deleteEntry(id){let e=entries.find(x=>x.id===id);if(!e)return;if(!confirm('Delete the entry for '+dateFmt(e.date)+'? This cannot be undone.'))return;entries=entries.filter(x=>x.id!==id);if(editingId===id)resetForm();save();showToast('Entry deleted')}
+$('entryForm').addEventListener('submit',ev=>{ev.preventDefault();let date=$('entryDate').value;if(!date)return;let duplicate=entries.find(x=>x.date===date&&x.id!==editingId);if(duplicate){alert('There is already an entry for this date. Use Edit in History to update it.');return}let e={id:editingId||String(Date.now()),date,weight:$('weight').value,calories:$('calories').value,protein:$('protein').value,steps:$('steps').value,sessionType:$('sessionType').value,gymSplit:$('sessionType').value==='Gym'?$('gymSplit').value:'',trained:$('trained').value.trim()};if(editingId){entries=entries.map(x=>x.id===editingId?e:x);showToast('Entry updated')}else{entries.push(e);showToast('Entry saved')}save();resetForm();showTab('dashboard')});
+$('cancelEdit').onclick=resetForm;
+$('todayLabel').textContent=new Date().toLocaleDateString('en-IE',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+$('entryDate').value=new Date().toISOString().slice(0,10);
+$('sessionType').addEventListener('change',()=>{if($('sessionType').value!=='Gym')$('gymSplit').value=''});
+
+// Dedicated gym and BJJ session tracker.
+const TRAINING_KEY = 'fitnessHQTrainingSessions_v1';
+let trainingSessions = JSON.parse(localStorage.getItem(TRAINING_KEY) || '[]');
+let editingTrainingId = null;
+
+function saveTrainingSessions() {
+  localStorage.setItem(TRAINING_KEY, JSON.stringify(trainingSessions));
+  renderTraining();
+}
+function renderTraining() {
+  const sessions = [...trainingSessions].sort((a,b) => b.date.localeCompare(a.date));
+  const gym = sessions.filter(s => s.kind === 'Gym');
+  const bjj = sessions.filter(s => s.kind === 'BJJ');
+  $('trainingGymTotal').textContent = gym.length;
+  $('trainingBjjTotal').textContent = bjj.length;
+  $('trainingPushTotal').textContent = gym.filter(s => s.split === 'Push').length;
+  $('trainingPullTotal').textContent = gym.filter(s => s.split === 'Pull').length;
+  $('trainingLegsTotal').textContent = gym.filter(s => s.split === 'Legs').length;
+  $('trainingAllTotal').textContent = sessions.length;
+  $('gymCount').textContent = gym.length;
+  $('bjjCount').textContent = bjj.length;
+  $('trainingHistory').innerHTML = sessions.length ? `
+    <table><thead><tr><th>Date</th><th>Session</th><th>Duration</th><th>What was trained</th><th>Actions</th></tr></thead>
+    <tbody>${sessions.map(s => `<tr><td>${dateFmt(s.date)}</td><td><strong>${s.kind}</strong>${s.kind==='Gym'?' · '+s.split:''}</td><td>${s.duration ? s.duration+' min' : '—'}</td><td>${s.notes || '—'}</td><td><div class="rowactions"><button class="btn secondary mini" onclick="editTraining('${s.id}')">Edit</button><button class="btn danger mini" onclick="deleteTraining('${s.id}')">Delete</button></div></td></tr>`).join('')}</tbody></table>
+  ` : '<div class="empty">No gym or BJJ sessions logged yet. Add your first session above.</div>';
+}
+function updateTrainingKind() {
+  $('trainingSplitWrap').classList.toggle('hidden', $('trainingKind').value !== 'Gym');
+}
+function resetTrainingForm() {
+  $('trainingForm').reset();
+  $('trainingDate').value = new Date().toISOString().slice(0,10);
+  editingTrainingId = null;
+  $('trainingFormTitle').textContent = '＋ Log a training session';
+  $('trainingSaveBtn').textContent = 'Save session';
+  $('trainingCancelEdit').classList.add('hidden');
+  updateTrainingKind();
+}
+function editTraining(id) {
+  const s = trainingSessions.find(x => x.id === id);
+  if (!s) return;
+  editingTrainingId = id;
+  $('trainingDate').value = s.date;
+  $('trainingKind').value = s.kind;
+  $('trainingSplit').value = s.split || 'Push';
+  $('trainingDuration').value = s.duration || '';
+  $('trainingNotes').value = s.notes || '';
+  updateTrainingKind();
+  $('trainingFormTitle').textContent = '✎ Edit training session';
+  $('trainingSaveBtn').textContent = 'Update session';
+  $('trainingCancelEdit').classList.remove('hidden');
+  showTab('training');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function deleteTraining(id) {
+  const s = trainingSessions.find(x => x.id === id);
+  if (!s || !confirm('Delete this '+s.kind+' session from '+dateFmt(s.date)+'?')) return;
+  trainingSessions = trainingSessions.filter(x => x.id !== id);
+  if (editingTrainingId === id) resetTrainingForm();
+  saveTrainingSessions();
+  showToast('Training session deleted');
+}
+$('trainingKind').addEventListener('change', updateTrainingKind);
+$('trainingCancelEdit').addEventListener('click', resetTrainingForm);
+$('trainingForm').addEventListener('submit', ev => {
+  ev.preventDefault();
+  const session = {
+    id: editingTrainingId || String(Date.now()),
+    date: $('trainingDate').value,
+    kind: $('trainingKind').value,
+    split: $('trainingKind').value === 'Gym' ? $('trainingSplit').value : '',
+    duration: $('trainingDuration').value,
+    notes: $('trainingNotes').value.trim()
+  };
+  if (editingTrainingId) {
+    trainingSessions = trainingSessions.map(s => s.id === editingTrainingId ? session : s);
+    showToast('Training session updated');
+  } else {
+    trainingSessions.push(session);
+    showToast('Training session saved');
+  }
+  saveTrainingSessions();
+  resetTrainingForm();
+});
+$('trainingDate').value = new Date().toISOString().slice(0,10);
+updateTrainingKind();
+renderTraining();
+
+render();
+</script>
+</body></html>
